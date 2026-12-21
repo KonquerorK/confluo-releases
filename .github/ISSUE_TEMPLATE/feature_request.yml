@@ -1,0 +1,44 @@
+name: Feature request / Demande de fonctionnalité
+description: Suggest an idea or improvement for Confluo (FR or EN)
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Confluo version / Version de Confluo
+      placeholder: "3.2.0"
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / Problème à résoudre
+      description: What are you trying to do, and what gets in the way? / Que cherchez-vous à faire et qu'est-ce qui bloque ?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution / Solution proposée
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered / Alternatives envisagées
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area / Domaine
+      options:
+        - Chat
+        - Code mode / Mode Code
+        - Providers / Fournisseurs
+        - Local models / Modèles locaux
+        - MCP
+        - Dictation & voice / Dictée et voix
+        - Appearance / Apparence
+        - CLI / local server
+        - Documentation
+        - Other / Autre
+    validations:
+      required: true

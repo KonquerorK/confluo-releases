@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability / Vulnérabilité de sécurité
+    url: https://github.com/KonquerorK/confluo-releases/security/advisories/new
+    about: Report security issues privately / Signaler un problème de sécurité en privé
+  - name: Documentation / Documentation
+    url: https://konquerork.github.io/confluo-releases/
+    about: Guides FR/EN, FAQ and troubleshooting / Guides FR/EN, FAQ et dépannage
+  - name: Releases / Versions
+    url: https://github.com/KonquerorK/confluo-releases/releases
+    about: Download installers and read release notes / Télécharger les installateurs et lire les notes

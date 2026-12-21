@@ -1,0 +1,69 @@
+name: Bug report / Rapport de bug
+description: Report a reproducible problem with Confluo (FR or EN) / Signaler un problème reproductible
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug! / Merci de signaler ce bug !
+        **Never include API keys, tokens or personal data.** / **N'incluez jamais de clé API, de jeton ni de donnée personnelle.**
+        For security issues, use private vulnerability reporting (see SECURITY.md).
+  - type: input
+    id: version
+    attributes:
+      label: Confluo version / Version de Confluo
+      description: Settings → About / Réglages → À propos
+      placeholder: "3.2.0"
+    validations:
+      required: true
+  - type: input
+    id: installer
+    attributes:
+      label: Installer name / Nom de l'installateur
+      placeholder: "Confluo_3.2.0_x64-setup.exe"
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version / Version de Windows
+      placeholder: "Windows 11 24H2 x64"
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Mode
+      options:
+        - Chat
+        - Code
+        - Settings / Réglages
+        - Local server / Serveur local
+        - Startup / Démarrage
+        - Other / Autre
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / Étapes de reproduction
+      placeholder: "1. …\n2. …\n3. …"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour / Comportement attendu
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour / Comportement observé
+      description: Include the exact error message if any (without keys or personal data).
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots, logs / Captures, journaux
+      description: Optional. Remove personal paths, conversation content and keys before attaching.

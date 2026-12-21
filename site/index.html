@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Confluo — client desktop IA multi-fournisseurs</title>
+<meta name="description" content="Confluo : client desktop d'IA multi-fournisseurs pour Windows — chat multi-modèles, mode Code avec agent outillé, serveur local compatible OpenAI, moteur local llama.cpp et MCP." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f2622e'/%3E%3Cpath d='M9 10v8a7 7 0 0 0 14 0v-2h-6' stroke='%23fff' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+<style>
+  :root{
+    --accent:#f2622e; --accent-soft:rgba(242,98,46,.14); --ok:#2ea043;
+    --radius:14px; --max:1080px;
+    --font:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+    --mono:"Cascadia Code",Consolas,"JetBrains Mono",monospace;
+  }
+  html[data-theme="dark"]{
+    --bg:#0d0e10; --surface:#16181c; --surface-2:#1d2026; --border:#282c34;
+    --fg:#f2f4f8; --muted:#a4acb9; --faint:#6c7482; --shadow:0 20px 50px rgba(0,0,0,.45);
+  }
+  html[data-theme="light"]{
+    --bg:#f6f7f9; --surface:#ffffff; --surface-2:#f0f2f5; --border:#dde1e8;
+    --fg:#16181d; --muted:#4d5665; --faint:#7b8494; --shadow:0 20px 50px rgba(20,30,50,.12);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);line-height:1.55;
+    transition:background .25s ease,color .25s ease}
+  a{color:inherit}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+  header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+  .bar{display:flex;align-items:center;gap:14px;height:60px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.01em;font-size:1.05rem}
+  .brand svg{width:28px;height:28px}
+  .spacer{flex:1}
+  nav a{color:var(--muted);text-decoration:none;font-size:.9rem;margin-left:16px}
+  nav a:hover{color:var(--fg)}
+  .btn{border:1px solid var(--border);background:var(--surface);color:var(--fg);border-radius:10px;
+    padding:7px 12px;font:inherit;font-size:.84rem;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+  .btn:hover{border-color:var(--accent)}
+  .btn-accent{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+  .btn-accent:hover{filter:brightness(1.07)}
+  .toggle{display:flex;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+  .toggle button{border:0;background:transparent;color:var(--muted);padding:6px 10px;font:inherit;font-size:.8rem;cursor:pointer}
+  .toggle button[aria-pressed="true"]{background:var(--surface-2);color:var(--fg);font-weight:600}
+  main{padding:56px 0 40px}
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center}
+  .badge{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;color:var(--muted);
+    border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:4px 11px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+  h1{font-size:clamp(2rem,4vw,3.1rem);line-height:1.08;letter-spacing:-.03em;margin:16px 0 12px}
+  h1 em{font-style:normal;color:var(--accent)}
+  .lede{color:var(--muted);font-size:1.06rem;max-width:56ch}
+  .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .cta .btn{padding:11px 16px;font-size:.92rem;border-radius:12px}
+  .meta{margin-top:14px;color:var(--faint);font-size:.8rem}
+  .shot{border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);background:var(--surface)}
+  .shot img{display:block;width:100%;height:auto}
+  section{padding:54px 0 8px}
+  h2{font-size:1.55rem;letter-spacing:-.02em;margin:0 0 8px}
+  .sub{color:var(--muted);margin:0 0 22px;max-width:70ch}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px}
+  .card h3{margin:0 0 6px;font-size:1rem}
+  .card p{margin:0;color:var(--muted);font-size:.88rem}
+  .card .ico{font-size:1.2rem;margin-bottom:8px;display:block}
+  .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .gallery figure{margin:0;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;background:var(--surface)}
+  .gallery img{display:block;width:100%;height:auto}
+  .gallery figcaption{padding:8px 12px;font-size:.78rem;color:var(--muted);border-top:1px solid var(--border)}
+  .timeline{display:flex;flex-direction:column;gap:10px}
+  .rel{display:grid;grid-template-columns:120px 1fr auto;gap:14px;align-items:center;background:var(--surface);
+    border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px}
+  .rel strong{font-family:var(--mono);font-size:.92rem}
+  .rel span{color:var(--muted);font-size:.86rem}
+  .rel .links{display:flex;gap:8px;flex-wrap:wrap}
+  .pill{font-size:.72rem;border:1px solid var(--border);border-radius:999px;padding:2px 8px;color:var(--muted)}
+  .pill-accent{border-color:var(--accent);color:var(--accent)}
+  footer{border-top:1px solid var(--border);margin-top:48px;padding:26px 0 42px;color:var(--muted);font-size:.85rem}
+  .foot{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center}
+  .foot a{color:var(--muted);text-decoration:none}
+  .foot a:hover{color:var(--fg)}
+  [hidden]{display:none !important}
+  @media (max-width:860px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.gallery{grid-template-columns:1fr}
+    nav{display:none}.rel{grid-template-columns:1fr}}
+  @media (prefers-reduced-motion:reduce){*{transition:none !important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <span class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#f2622e"/><path d="M9 10v8a7 7 0 0 0 14 0v-2h-6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+      Confluo
+    </span>
+    <div class="spacer"></div>
+    <nav aria-label="Navigation">
+      <a href="#features" data-i18n="navFeatures">Fonctionnalités</a>
+      <a href="#screens" data-i18n="navScreens">Aperçus</a>
+      <a href="#versions" data-i18n="navVersions">Versions</a>
+      <a href="#docs" data-i18n="navDocs">Documentation</a>
+    </nav>
+    <div class="toggle" role="group" aria-label="Langue / Language">
+      <button type="button" id="lang-fr" aria-pressed="true">FR</button>
+      <button type="button" id="lang-en" aria-pressed="false">EN</button>
+    </div>
+    <button type="button" class="btn" id="theme-btn" aria-label="Thème / Theme">☀︎</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <span class="badge"><span class="dot"></span><span data-i18n="badge">Version 3.2.0 disponible · Windows 10/11 x64</span></span>
+      <h1 data-i18n-html="title">Votre IA, <em>cloud et locale</em>, dans un seul client desktop.</h1>
+      <p class="lede" data-i18n="lede">Confluo réunit chat multi-modèles, mode Code avec agent outillé, serveur local compatible OpenAI, moteur local llama.cpp (GGUF) et MCP — avec clés protégées par le trousseau Windows et aucun compte requis.</p>
+      <div class="cta">
+        <a class="btn btn-accent" id="download-btn" href="https://github.com/KonquerorK/confluo-releases/releases/latest" data-i18n="download">⬇ Télécharger pour Windows</a>
+        <a class="btn" href="https://github.com/KonquerorK/confluo-releases" data-i18n="sourceRepo">Dépôt des releases</a>
+        <a class="btn" href="https://konquerork.github.io/confluo-releases/docs/fr/index.md" data-i18n="docsLink">Documentation</a>
+      </div>
+      <p class="meta" data-i18n="meta">Installateur NSIS par utilisateur · empreintes SHA-256 · mises à jour signées · logiciel propriétaire</p>
+    </div>
+    <div class="shot"><img src="assets/appearance-dark.png" alt="Interface Confluo sombre" /></div>
+  </div>
+
+  <section id="features">
+    <h2 data-i18n="featuresTitle">Tout le nécessaire, sans jongler entre dix outils</h2>
+    <p class="sub" data-i18n="featuresSub">Un seul client pour discuter, coder, héberger vos modèles locaux et exposer une API compatible OpenAI sur votre machine.</p>
+    <div class="grid">
+      <div class="card"><span class="ico">💬</span><h3 data-i18n="f1t">Chat multi-modèles</h3><p data-i18n="f1d">Cloud (OpenAI, Anthropic, free-pi, OpenRouter, Groq…) et local (Ollama, LM Studio, llama.cpp) avec pièces jointes, Markdown/LaTeX/Mermaid et arbre de conversations.</p></div>
+      <div class="card"><span class="ico">⌨️</span><h3 data-i18n="f2t">Mode Code</h3><p data-i18n="f2d">Agent fichiers et commandes confiné au dossier de travail : diffs, points de contrôle, 5 modes de permission, terminal interactif et agents externes ACP/CLI.</p></div>
+      <div class="card"><span class="ico">🧠</span><h3 data-i18n="f3t">Modèles locaux</h3><p data-i18n="f3d">Moteur llama.cpp intégré, GGUF Hugging Face et ModelScope avec pause/reprise, Ollama et LM Studio — rien n'est supprimé sans votre action.</p></div>
+      <div class="card"><span class="ico">🔌</span><h3 data-i18n="f4t">Serveur local & MCP</h3><p data-i18n="f4d">API compatible OpenAI sur 127.0.0.1:11500, client MCP avec catalogue de serveurs et serveur MCP stdio <code>confluo mcp</code>.</p></div>
+      <div class="card"><span class="ico">🎙️</span><h3 data-i18n="f5t">Dictée & voix</h3><p data-i18n="f5d">Dictée locale Whisper hors ligne (WASM embarqués) et lecture des réponses par TTS Windows SAPI.</p></div>
+      <div class="card"><span class="ico">🎨</span><h3 data-i18n="f6t">Apparence</h3><p data-i18n="f6d">26 thèmes, 32 accents + couleur personnalisée, créateur de palettes, thème automatique, polices personnalisées et animations.</p></div>
+    </div>
+  </section>
+
+  <section id="screens">
+    <h2 data-i18n="screensTitle">Aperçus</h2>
+    <p class="sub" data-i18n="screensSub">Interface sombre et claire, mode Code, import de sessions free-pi/Rovo Dev, modèles et fournisseurs.</p>
+    <div class="gallery">
+      <figure><img src="assets/appearance-light.png" alt="Apparence thème clair" loading="lazy"/><figcaption data-i18n="capAppearance">Apparence — thèmes, palettes, accents</figcaption></figure>
+      <figure><img src="assets/code-diff.png" alt="Mode Code diff" loading="lazy"/><figcaption data-i18n="capCode">Mode Code — diff, tâches et points de contrôle</figcaption></figure>
+      <figure><img src="assets/import-apercu-3.1.0.png" alt="Import de session" loading="lazy"/><figcaption data-i18n="capImport">Import d'une session free-pi en mode Code (aperçu)</figcaption></figure>
+      <figure><img src="assets/models.png" alt="Modèles" loading="lazy"/><figcaption data-i18n="capModels">Modèles — moteur local, hubs, Ollama, LM Studio</figcaption></figure>
+      <figure><img src="assets/mcp.png" alt="MCP" loading="lazy"/><figcaption data-i18n="capMcp">MCP — serveurs, catalogue et outils</figcaption></figure>
+      <figure><img src="assets/voice.png" alt="Voix" loading="lazy"/><figcaption data-i18n="capVoice">Voix — dictée locale et lecture des réponses</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="versions">
+    <h2 data-i18n="versionsTitle">Historique des versions</h2>
+    <p class="sub" data-i18n="versionsSub">Chaque version est publiée avec ses notes complètes en français et en anglais et son empreinte SHA-256.</p>
+    <div class="timeline">
+      <div class="rel">
+        <strong>v3.2.0</strong>
+        <span data-i18n="r320">Import de sessions en mode Code, arrêt de génération fiable, suppression sécurisée, correctif « database is locked ».</span>
+        <div class="links"><a class="btn" href="https://github.com/KonquerorK/confluo-releases/releases/tag/v3.2.0">Notes</a></div>
+      </div>
+      <div class="rel">
+        <strong>v3.1.0</strong>
+        <span data-i18n="r310">Limite d'étapes configurable, dictée hors ligne, téléchargements natifs, CLI bilingue, thème automatique.</span>
+        <div class="links"><a class="btn" href="https://github.com/KonquerorK/confluo-releases/releases/tag/v3.1.0">Notes</a></div>
+      </div>
+      <div class="rel">
+        <strong>v3.0.2</strong>
+        <span data-i18n="r302">Réglages et apparence refondus, zone de saisie ref-2, mode Code enrichi, fenêtre noire corrigée.</span>
+        <div class="links"><a class="btn" href="https://github.com/KonquerorK/confluo-releases/releases/tag/v3.0.2">Notes</a></div>
+      </div>
+      <div class="rel">
+        <strong>v2.0.0</strong>
+        <span data-i18n="r200">Hubs de modèles, MCP, mode Code complet (diffs, points de contrôle, terminal), agents ACP/CLI.</span>
+        <div class="links"><a class="btn" href="https://github.com/KonquerorK/confluo-releases/releases/tag/v2.0.0">Notes</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="docs">
+    <h2 data-i18n="docsTitle">Documentation</h2>
+    <p class="sub" data-i18n="docsSub">Guides complets en français et en anglais : installation, premiers pas, fournisseurs, modèles locaux, mode Code, MCP, dictée, thèmes, dépannage, FAQ.</p>
+    <div class="grid">
+      <div class="card"><h3>🇫🇷 Français</h3><p style="margin-bottom:10px" data-i18n="docFr">Guide utilisateur complet.</p><a class="btn" href="https://github.com/KonquerorK/confluo-releases/blob/main/docs/fr/index.md" data-i18n="openDocs">Ouvrir la documentation</a></div>
+      <div class="card"><h3>🇬🇧 English</h3><p style="margin-bottom:10px" data-i18n="docEn">Complete user guide.</p><a class="btn" href="https://github.com/KonquerorK/confluo-releases/blob/main/docs/en/index.md">Open documentation</a></div>
+      <div class="card"><h3 data-i18n="docChangelogT">Changelog</h3><p style="margin-bottom:10px" data-i18n="docChangelogD">Historique complet des versions.</p><a class="btn" href="https://github.com/KonquerorK/confluo-releases/blob/main/CHANGELOG.md">CHANGELOG.md</a></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span data-i18n="footerCopy">© 2026 The Konqueror — Confluo · logiciel propriétaire</span>
+    <div class="spacer"></div>
+    <a href="https://github.com/KonquerorK/confluo-releases/releases" data-i18n="footerReleases">Releases</a>
+    <a href="https://github.com/KonquerorK/confluo-releases/blob/main/SECURITY.md" data-i18n="footerSecurity">Sécurité</a>
+    <a href="https://github.com/KonquerorK/confluo-releases/blob/main/LICENSE" data-i18n="footerLicense">Licence</a>
+    <a href="https://github.com/KonquerorK/confluo-releases/issues" data-i18n="footerIssues">Signaler un problème</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const I = {
+    fr: {
+      navFeatures:"Fonctionnalités", navScreens:"Aperçus", navVersions:"Versions", navDocs:"Documentation",
+      badge:"Version 3.2.0 disponible · Windows 10/11 x64",
+      title:"Votre IA, <em>cloud et locale</em>, dans un seul client desktop.",
+      lede:"Confluo réunit chat multi-modèles, mode Code avec agent outillé, serveur local compatible OpenAI, moteur local llama.cpp (GGUF) et MCP — avec clés protégées par le trousseau Windows et aucun compte requis.",
+      download:"⬇ Télécharger pour Windows", sourceRepo:"Dépôt des releases", docsLink:"Documentation",
+      meta:"Installateur NSIS par utilisateur · empreintes SHA-256 · mises à jour signées · logiciel propriétaire",
+      featuresTitle:"Tout le nécessaire, sans jongler entre dix outils",
+      featuresSub:"Un seul client pour discuter, coder, héberger vos modèles locaux et exposer une API compatible OpenAI sur votre machine.",
+      f1t:"Chat multi-modèles", f1d:"Cloud (OpenAI, Anthropic, free-pi, OpenRouter, Groq…) et local (Ollama, LM Studio, llama.cpp) avec pièces jointes, Markdown/LaTeX/Mermaid et arbre de conversations.",
+      f2t:"Mode Code", f2d:"Agent fichiers et commandes confiné au dossier de travail : diffs, points de contrôle, 5 modes de permission, terminal interactif et agents externes ACP/CLI.",
+      f3t:"Modèles locaux", f3d:"Moteur llama.cpp intégré, GGUF Hugging Face et ModelScope avec pause/reprise, Ollama et LM Studio — rien n'est supprimé sans votre action.",
+      f4t:"Serveur local & MCP", f4d:"API compatible OpenAI sur 127.0.0.1:11500, client MCP avec catalogue de serveurs et serveur MCP stdio <code>confluo mcp</code>.",
+      f5t:"Dictée & voix", f5d:"Dictée locale Whisper hors ligne (WASM embarqués) et lecture des réponses par TTS Windows SAPI.",
+      f6t:"Apparence", f6d:"26 thèmes, 32 accents + couleur personnalisée, créateur de palettes, thème automatique, polices personnalisées et animations.",
+      screensTitle:"Aperçus", screensSub:"Interface sombre et claire, mode Code, import de sessions free-pi/Rovo Dev, modèles et fournisseurs.",
+      capAppearance:"Apparence — thèmes, palettes, accents", capCode:"Mode Code — diff, tâches et points de contrôle",
+      capImport:"Import d'une session free-pi en mode Code (aperçu)", capModels:"Modèles — moteur local, hubs, Ollama, LM Studio",
+      capMcp:"MCP — serveurs, catalogue et outils", capVoice:"Voix — dictée locale et lecture des réponses",
+      versionsTitle:"Historique des versions", versionsSub:"Chaque version est publiée avec ses notes complètes en français et en anglais et son empreinte SHA-256.",
+      r320:"Import de sessions en mode Code, arrêt de génération fiable, suppression sécurisée, correctif « database is locked ».",
+      r310:"Limite d'étapes configurable, dictée hors ligne, téléchargements natifs, CLI bilingue, thème automatique.",
+      r302:"Réglages et apparence refondus, zone de saisie ref-2, mode Code enrichi, fenêtre noire corrigée.",
+      r200:"Hubs de modèles, MCP, mode Code complet (diffs, points de contrôle, terminal), agents ACP/CLI.",
+      docsTitle:"Documentation", docsSub:"Guides complets en français et en anglais : installation, premiers pas, fournisseurs, modèles locaux, mode Code, MCP, dictée, thèmes, dépannage, FAQ.",
+      docFr:"Guide utilisateur complet.", openDocs:"Ouvrir la documentation", docEn:"Complete user guide.",
+      docChangelogT:"Changelog", docChangelogD:"Historique complet des versions.",
+      footerCopy:"© 2026 The Konqueror — Confluo · logiciel propriétaire", footerReleases:"Releases", footerSecurity:"Sécurité", footerLicense:"Licence", footerIssues:"Signaler un problème"
+    },
+    en: {
+      navFeatures:"Features", navScreens:"Screenshots", navVersions:"Versions", navDocs:"Documentation",
+      badge:"Version 3.2.0 available · Windows 10/11 x64",
+      title:"Your AI, <em>cloud and local</em>, in a single desktop client.",
+      lede:"Confluo brings together multi-model chat, Code mode with a tool-enabled agent, a local OpenAI-compatible server, a built-in llama.cpp engine (GGUF) and MCP — with keys protected by the Windows keyring and no account required.",
+      download:"⬇ Download for Windows", sourceRepo:"Releases repository", docsLink:"Documentation",
+      meta:"Per-user NSIS installer · SHA-256 digests · signed updates · proprietary software",
+      featuresTitle:"Everything you need, without juggling ten tools",
+      featuresSub:"One client to chat, code, host your local models and expose an OpenAI-compatible API on your machine.",
+      f1t:"Multi-model chat", f1d:"Cloud (OpenAI, Anthropic, free-pi, OpenRouter, Groq…) and local (Ollama, LM Studio, llama.cpp) with attachments, Markdown/LaTeX/Mermaid and conversation tree.",
+      f2t:"Code mode", f2d:"File and command agent confined to the working folder: diffs, checkpoints, 5 permission modes, interactive terminal and ACP/CLI external agents.",
+      f3t:"Local models", f3d:"Built-in llama.cpp engine, Hugging Face and ModelScope GGUF with pause/resume, Ollama and LM Studio — nothing is deleted without your action.",
+      f4t:"Local server & MCP", f4d:"OpenAI-compatible API on 127.0.0.1:11500, MCP client with server catalog and stdio MCP server <code>confluo mcp</code>.",
+      f5t:"Dictation & voice", f5d:"Offline local Whisper dictation (bundled WASM) and reply reading through Windows SAPI TTS.",
+      f6t:"Appearance", f6d:"26 themes, 32 accents + custom color, palette creator, automatic theme, custom fonts and animations.",
+      screensTitle:"Screenshots", screensSub:"Dark and light UI, Code mode, free-pi/Rovo Dev session import, models and providers.",
+      capAppearance:"Appearance — themes, palettes, accents", capCode:"Code mode — diff, tasks and checkpoints",
+      capImport:"Importing a free-pi session into Code mode (preview)", capModels:"Models — local engine, hubs, Ollama, LM Studio",
+      capMcp:"MCP — servers, catalog and tools", capVoice:"Voice — local dictation and reply reading",
+      versionsTitle:"Version history", versionsSub:"Every version ships with complete French and English notes and its SHA-256 digest.",
+      r320:"Session import into Code mode, reliable stop, safe deletion, \"database is locked\" fix.",
+      r310:"Configurable step limit, offline dictation, native downloads, bilingual CLI, automatic theme.",
+      r302:"Redesigned settings and appearance, composer ref-2, enriched Code mode, black window fixed.",
+      r200:"Model hubs, MCP, full Code mode (diffs, checkpoints, terminal), ACP/CLI agents.",
+      docsTitle:"Documentation", docsSub:"Complete French and English guides: installation, getting started, providers, local models, code mode, MCP, dictation, themes, troubleshooting, FAQ.",
+      docFr:"Complete user guide.", openDocs:"Open documentation", docEn:"Complete user guide.",
+      docChangelogT:"Changelog", docChangelogD:"Full version history.",
+      footerCopy:"© 2026 The Konqueror — Confluo · proprietary software", footerReleases:"Releases", footerSecurity:"Security", footerLicense:"License", footerIssues:"Report an issue"
+    }
+  };
+  function applyLang(lang){
+    document.documentElement.lang = lang;
+    const dict = I[lang];
+    document.querySelectorAll("[data-i18n]").forEach(el=>{ const k=el.getAttribute("data-i18n"); if(dict[k]!=null) el.textContent=dict[k]; });
+    document.querySelectorAll("[data-i18n-html]").forEach(el=>{ const k=el.getAttribute("data-i18n-html"); if(dict[k]!=null) el.innerHTML=dict[k]; });
+    document.getElementById("lang-fr").setAttribute("aria-pressed", String(lang==="fr"));
+    document.getElementById("lang-en").setAttribute("aria-pressed", String(lang==="en"));
+    const docs = document.querySelector('[data-i18n="docsLink"]');
+    if(docs) docs.href = "https://github.com/KonquerorK/confluo-releases/blob/main/docs/" + lang + "/index.md";
+    try{ localStorage.setItem("confluo.lang", lang); }catch(e){}
+  }
+  function applyTheme(theme){
+    document.documentElement.setAttribute("data-theme", theme);
+    document.getElementById("theme-btn").textContent = theme==="dark" ? "☀︎" : "☾";
+    try{ localStorage.setItem("confluo.theme", theme); }catch(e){}
+  }
+  const savedLang = (()=>{ try{return localStorage.getItem("confluo.lang");}catch(e){return null;} })();
+  const browserLang = (navigator.language||"fr").toLowerCase().startsWith("en") ? "en" : "fr";
+  applyLang(savedLang || browserLang);
+  const savedTheme = (()=>{ try{return localStorage.getItem("confluo.theme");}catch(e){return null;} })();
+  applyTheme(savedTheme || (window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"));
+  document.getElementById("lang-fr").addEventListener("click", ()=>applyLang("fr"));
+  document.getElementById("lang-en").addEventListener("click", ()=>applyLang("en"));
+  document.getElementById("theme-btn").addEventListener("click", ()=>{
+    applyTheme(document.documentElement.getAttribute("data-theme")==="dark" ? "light" : "dark");
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+CONFLUO — PROPRIETARY SOFTWARE LICENSE
+Copyright (c) 2026 The Konqueror. All rights reserved.
+
+This repository distributes compiled installers, release notes and documentation for the Confluo desktop application ("the Software"). The source code of the Software is not distributed and remains confidential.
+
+1. No source license. No right or license is granted to the source code, internal components, or any part of the Software not explicitly distributed in this repository.
+
+2. Limited permission to distribute installers. You may download and use the official installers published in this repository for your personal or internal evaluation and use on Windows devices you own or control, subject to the terms of this notice and applicable law.
+
+3. Restrictions. Except as expressly permitted by applicable mandatory law or with prior written permission from the copyright holder, you may not:
+   a) copy, modify, reverse engineer, decompile, disassemble, or attempt to derive the source code of the Software;
+   b) redistribute, sublicense, rent, lease, sell, or otherwise commercially exploit the Software or installers;
+   c) remove or alter any proprietary notices, version information or attribution.
+
+4. Documentation. The documentation in this repository (docs/, README files, release notes) may be consulted and shared by linking to this repository; it may not be republished as your own work.
+
+5. Third-party components. The Software includes third-party open-source components, each governed by its own license; nothing in this notice limits rights granted by those licenses for those components.
+
+6. No warranty. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM THE USE OF THE SOFTWARE.
+
+7. Termination. This permission terminates automatically if you breach these terms.
+
+For licensing inquiries: contact the copyright holder through the repository.
