@@ -13,6 +13,7 @@ Toutes les évolutions notables de Confluo. Format inspiré de [Keep a Changelog
 - **External rotating logs** (`logs/confluo.log`, 5 × 2 MiB), redacted secrets and personal paths, local engine/MCP/agent/command output, adjustable verbosity, "Open logs folder" and secret-free "Export diagnostic report".
 - **Memory**: per-component measurement in Diagnostics, lazy-loaded settings/palette, long chat windowing, Whisper released after 5 min idle, MCP servers started on demand.
 - **Messages**: hover/focus relative time and actions with tooltips and accessible labels, always visible on touch; full date tooltip.
+- **Real PTY terminal (Code mode)** with ConPTY and real resizing; **free-pi / pi CLI** agent template; **web search for local models** in Chat (untrusted context warning); **uniform selection lists** (shared Radix Popover + Command component, all native selects replaced).
 - **Notifications**: shadcn toasts, unified tooltips, adaptive single-line notification centre title and icon actions.
 
 ### Improved / Améliorations
