@@ -13,6 +13,7 @@ Confluo est un client desktop d'IA multi-fournisseurs pour Windows : chat multi-
 - [Dictée](dictee.md) — dictée locale Whisper hors ligne, WASM embarqués, dépannage.
 - [Thèmes](themes.md) — thèmes clair/sombre/automatique, palettes, accents, polices, animations.
 - [Téléchargements](telechargements.md) — enregistrement des réponses, blocs de code et exports.
+- [Mises à jour](mises-a-jour.md) — canaux stable/test, manifestes, signature et SHA-256, comportement en cas d’échec.
 - [CLI](cli.md) — `confluo` : serveur local, modèles, chat, providers, alias, token, MCP.
 - [Dépannage](depannage.md) — erreurs d'authentification, limites de pas, dictée, thèmes, données.
 - [FAQ](faq.md) — questions fréquentes.

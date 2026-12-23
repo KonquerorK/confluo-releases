@@ -40,3 +40,14 @@
 ## CLI
 
 - Check the language: `confluo --lang fr --help`, `CONFLUO_LANG=fr`, or the UI setting.
+
+
+## Updates
+
+- **Invalid signature or corrupted manifest**: the current version is kept and a clear message
+  is shown with **Retry** and **View logs**. The technical cause is written to
+  `%LOCALAPPDATA%\Lavaley\Confluo\data\logs\confluo.log` (Settings → Diagnostics).
+- **No test version available**: normal information when no pre-release is published on the
+  Test channel (this is not an error). See [Updates](updates.md).
+- **SmartScreen** when launching the installer: see
+  [Installation](installation.md#smartscreen-warning-expected-while-the-installer-is-not-code-signed).

@@ -13,6 +13,7 @@ Confluo is a multi-provider desktop AI client for Windows: multi-model chat, a C
 - [Dictation](dictation.md) — offline local Whisper dictation, bundled WASM, troubleshooting.
 - [Themes](themes.md) — light/dark/automatic themes, palettes, accents, fonts, animations.
 - [Downloads](downloads.md) — saving replies, code blocks and exports.
+- [Updates](updates.md) — stable/test channels, manifests, signature and SHA-256, failure behaviour.
 - [CLI](cli.md) — `confluo`: local server, models, chat, providers, aliases, token, MCP.
 - [Troubleshooting](troubleshooting.md) — authentication errors, step limits, dictation, themes, data.
 - [FAQ](faq.md) — frequently asked questions.

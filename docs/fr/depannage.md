@@ -46,3 +46,14 @@
 
 - Vérifiez la langue : `confluo --lang en --help`, `CONFLUO_LANG=en`, ou le réglage d'interface.
 - Les erreurs de la CLI sont préfixées « Erreur : » (fr) ou « Error: » (en) et incluent le contexte (chemin de base, provider, etc.).
+
+
+## Mises à jour
+
+- **Signature ou manifeste invalide / corrompu** : la version actuelle est conservée et un
+  message clair s'affiche avec **Réessayer** et **Voir les journaux**. La cause technique est
+  dans `%LOCALAPPDATA%\Lavaley\Confluo\data\logs\confluo.log` (Réglages → Diagnostics).
+- **Aucune version de test disponible** : information normale quand aucune préversion n'est
+  publiée sur le canal Test (ce n'est pas une erreur). Voir [Mises à jour](mises-a-jour.md).
+- **SmartScreen** au lancement de l'installateur : voir
+  [Installation](installation.md#avertissement-smartscreen-normal-tant-que-linstallateur-nest-pas-signé).

@@ -7,6 +7,22 @@
 3. A "Confluo" shortcut is added to the Start menu.
 4. On first launch the Confluo window opens; version and author (`The Konqueror`) are shown in **Settings → About**, with the data folder in use.
 
+### SmartScreen warning (expected while the installer is not code-signed)
+
+The installer is not yet signed with a Windows code-signing certificate (Authenticode).
+Windows SmartScreen may therefore show a blue "Windows protected your PC" warning on first run.
+
+1. Make sure the file comes from the official
+   [`KonquerorK/confluo-releases`](https://github.com/KonquerorK/confluo-releases/releases) page
+   (and compare its SHA-256 digest with `SHA256SUMS.txt` if you wish:
+   `Get-FileHash .\Confluo_<version>_x64-setup.exe -Algorithm SHA256`).
+2. In the SmartScreen dialog, click **More info**, then **Run anyway**.
+3. Installation then proceeds normally, without administrator rights.
+
+The Minisign signature checked by Confluo for automatic updates and the SHA-256 digests
+guarantee file integrity, but do not replace a Windows code signature: this warning will
+disappear once the installer is signed with a trusted certificate.
+
 ### Installed vs development build
 
 Both are isolated so they never share or lock each other's data:

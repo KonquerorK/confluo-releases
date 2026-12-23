@@ -4,26 +4,34 @@ All notable changes to Confluo. Format inspired by [Keep a Changelog](https://ke
 
 Toutes les évolutions notables de Confluo. Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et du [versionnage sémantique](https://semver.org/lang/fr/). Les notes bilingues complètes sont dans [`releases/`](releases/).
 
-## [3.2.0] — 2026-12-21
+## [3.2.0] — 2026-12-23
 
 ### Added / Nouveautés
 - free-pi / pi / Rovo Dev sessions imported into **Code mode** with preview, independent copies, working folder, model, tool calls and edits.
-- Legacy imported sessions reclassified to Code at startup.
-- Automatic update manifest (`latest.json`) published with each release.
+- **Local models**: adapted context from GGUF metadata and available memory, several models loaded at once with per-model `llama-server` processes and local proxy (max loaded, LRU/manual, keep in memory, idle unload, degraded mode), chat template detection/choice, per-family sampling and stop sequences, reply/history sanitising, real `n_ctx`, non-destructive context budget.
+- **Automatic updates**: stable and test channels, per-channel manifests on GitHub Pages, background download with progress, Minisign signature + SHA-256 verification, install on restart, clear error messages, detailed logs, **Dismiss** only closes the notification.
+- **External rotating logs** (`logs/confluo.log`, 5 × 2 MiB), redacted secrets and personal paths, local engine/MCP/agent/command output, adjustable verbosity, "Open logs folder" and secret-free "Export diagnostic report".
+- **Memory**: per-component measurement in Diagnostics, lazy-loaded settings/palette, long chat windowing, Whisper released after 5 min idle, MCP servers started on demand.
+- **Messages**: hover/focus relative time and actions with tooltips and accessible labels, always visible on touch; full date tooltip.
+- **Notifications**: shadcn toasts, unified tooltips, adaptive single-line notification centre title and icon actions.
 
 ### Improved / Améliorations
 - Stop button: end-to-end cancellation, "Stopping…" state, partial text preserved.
-- Conversation listed in history as soon as it is sent.
-- Bulk deletion with partial-failure retry.
-- Voice reading (Windows SAPI) UTF-8 and explicit no-voice message.
+- Conversation listed in history as soon as it is sent; multi-select, pin and bulk delete.
+- Voice reading (Windows SAPI) UTF-8 and explicit no-voice message; offline Whisper WASM dictation; importable Whisper ONNX model.
+- Code mode: step limit and Continue, loop detection, steering queue, reasoned denial, checkpoints, diff comments, context budget bar.
+- 26 themes, custom palettes, custom fonts, automatic theme.
 
 ### Fixed / Corrections
 - History deletion verified in database; imported sessions never deleted at the source.
 - "database is locked" (code 5) on bulk deletion: single `BEGIN IMMEDIATE` transaction, write queue, WAL, 30 s timeout.
-- Atomic session import.
+- Atomic session import; normalized SQL migrations; no visible console window for external processes.
+- Provider model list filtered to models actually advertised; missing keys flagged; provider errors translated.
 
 ### Known issues / Problèmes connus
-- No in-app "Check for updates" button yet; manifest is published for integration.
+- Installer not yet signed with a Windows code-signing certificate: SmartScreen warning on first run (see installation docs).
+- Code mode interactive terminal still uses pipes (no full PTY).
+- Hardware checks (real microphone/SAPI voices, Windows certificates, large network downloads) depend on the test machine.
 
 ➡️ [Notes complètes FR](releases/v3.2.0.fr.md) · [Full notes EN](releases/v3.2.0.en.md)
 

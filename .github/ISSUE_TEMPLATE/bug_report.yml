@@ -38,6 +38,9 @@ body:
         - Code
         - Settings / Réglages
         - Local server / Serveur local
+        - Updates / Mises à jour
+        - Local models / Modèles locaux
+        - MCP / Voice / Voix
         - Startup / Démarrage
         - Other / Autre
     validations:
@@ -66,4 +69,4 @@ body:
     id: extra
     attributes:
       label: Screenshots, logs / Captures, journaux
-      description: Optional. Remove personal paths, conversation content and keys before attaching.
+      description: Optional. Settings → Diagnostics lets you export a secret-free diagnostic report (logs, versions, system state). Remove personal paths, conversation content and keys before attaching anything else.

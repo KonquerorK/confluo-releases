@@ -111,7 +111,7 @@
 <main class="wrap">
   <div class="hero">
     <div>
-      <span class="badge"><span class="dot"></span><span data-i18n="badge">Dernière version publiée : 3.1.0 · Windows 10/11 x64</span></span>
+      <span class="badge"><span class="dot"></span><span data-i18n="badge">Version stable 3.1.0 · test 3.2.0-test.12 · Windows 10/11 x64</span></span>
       <h1 data-i18n-html="title">Votre IA, <em>cloud et locale</em>, dans un seul client desktop.</h1>
       <p class="lede" data-i18n="lede">Confluo réunit chat multi-modèles, mode Code avec agent outillé, serveur local compatible OpenAI, moteur local llama.cpp (GGUF) et MCP — avec clés protégées par le trousseau Windows et aucun compte requis.</p>
       <div class="cta">
@@ -120,6 +120,7 @@
         <a class="btn" href="https://konquerork.github.io/confluo-releases/docs/fr/index.md" data-i18n="docsLink">Documentation</a>
       </div>
       <p class="meta" data-i18n="meta">Installateur NSIS par utilisateur · empreintes SHA-256 · mises à jour signées · logiciel propriétaire</p>
+      <p class="meta" data-i18n="smartscreen">Windows SmartScreen peut afficher un avertissement tant que l'installateur n'est pas signé avec un certificat de code Windows : cliquez sur « Informations complémentaires » puis « Exécuter quand même » après avoir vérifié la source officielle.</p>
     </div>
     <div class="shot"><img src="assets/appearance-dark.png" alt="Interface Confluo sombre" /></div>
   </div>
@@ -130,10 +131,13 @@
     <div class="grid">
       <div class="card"><span class="ico">💬</span><h3 data-i18n="f1t">Chat multi-modèles</h3><p data-i18n="f1d">Cloud (OpenAI, Anthropic, free-pi, OpenRouter, Groq…) et local (Ollama, LM Studio, llama.cpp) avec pièces jointes, Markdown/LaTeX/Mermaid et arbre de conversations.</p></div>
       <div class="card"><span class="ico">⌨️</span><h3 data-i18n="f2t">Mode Code</h3><p data-i18n="f2d">Agent fichiers et commandes confiné au dossier de travail : diffs, points de contrôle, 5 modes de permission, terminal interactif et agents externes ACP/CLI.</p></div>
-      <div class="card"><span class="ico">🧠</span><h3 data-i18n="f3t">Modèles locaux</h3><p data-i18n="f3d">Moteur llama.cpp intégré, GGUF Hugging Face et ModelScope avec pause/reprise, Ollama et LM Studio — rien n'est supprimé sans votre action.</p></div>
+      <div class="card"><span class="ico">🧠</span><h3 data-i18n="f3t">Modèles locaux</h3><p data-i18n="f3d">Moteur llama.cpp intégré, plusieurs modèles chargés simultanément (LRU ou gardés en mémoire), contexte adapté à la mémoire, modèles de chat détectés ou choisis, GGUF Hugging Face/ModelScope, Ollama et LM Studio.</p></div>
       <div class="card"><span class="ico">🔌</span><h3 data-i18n="f4t">Serveur local & MCP</h3><p data-i18n="f4d">API compatible OpenAI sur 127.0.0.1:11500, client MCP avec catalogue de serveurs et serveur MCP stdio <code>confluo mcp</code>.</p></div>
       <div class="card"><span class="ico">🎙️</span><h3 data-i18n="f5t">Dictée & voix</h3><p data-i18n="f5d">Dictée locale Whisper hors ligne (WASM embarqués) et lecture des réponses par TTS Windows SAPI.</p></div>
       <div class="card"><span class="ico">🎨</span><h3 data-i18n="f6t">Apparence</h3><p data-i18n="f6d">26 thèmes, 32 accents + couleur personnalisée, créateur de palettes, thème automatique, polices personnalisées et animations.</p></div>
+      <div class="card"><span class="ico">🔄</span><h3 data-i18n="f7t">Mises à jour automatiques</h3><p data-i18n="f7d">Canaux stable et test, manifestes par canal sur GitHub Pages, téléchargement en arrière-plan avec progression, signature Minisign et empreinte SHA-256 vérifiées, installation au redémarrage.</p></div>
+      <div class="card"><span class="ico">📜</span><h3 data-i18n="f8t">Journaux & diagnostic</h3><p data-i18n="f8d">Journaux rotatifs dans le dossier de données, secrets et chemins personnels masqués, niveau de détail réglable, export d'un rapport de diagnostic sans secret.</p></div>
+      <div class="card"><span class="ico">📊</span><h3 data-i18n="f9t">Mémoire maîtrisée</h3><p data-i18n="f9d">Mesure par composant (application, WebView2, moteur local par modèle, MCP), chargement paresseux, fenêtrage des longues conversations, Whisper libéré après inactivité, MCP à la demande.</p></div>
     </div>
   </section>
 
@@ -147,6 +151,7 @@
       <figure><img src="assets/models.png" alt="Modèles" loading="lazy"/><figcaption data-i18n="capModels">Modèles — moteur local, hubs, Ollama, LM Studio</figcaption></figure>
       <figure><img src="assets/mcp.png" alt="MCP" loading="lazy"/><figcaption data-i18n="capMcp">MCP — serveurs, catalogue et outils</figcaption></figure>
       <figure><img src="assets/voice.png" alt="Voix" loading="lazy"/><figcaption data-i18n="capVoice">Voix — dictée locale et lecture des réponses</figcaption></figure>
+      <figure><img src="assets/local-models-3.2.0.png" alt="Modèles locaux — modèle de chat et échantillonnage" loading="lazy"/><figcaption data-i18n="capLocal">Modèles locaux — modèle de chat, échantillonnage et contexte réel</figcaption></figure>
     </div>
   </section>
 
@@ -156,8 +161,13 @@
     <div class="timeline">
       <div class="rel">
         <strong>v3.2.0</strong>
-        <span data-i18n="r320">Import de sessions en mode Code, arrêt de génération fiable, suppression sécurisée, correctif « database is locked ».</span>
-        <div class="links"><span class="pill pill-accent" data-i18n="soon">Bientôt</span></div>
+        <span data-i18n="r320">Import de sessions, arrêt fiable, multi-modèles locaux, contexte adapté, mises à jour automatiques stable/test, journaux rotatifs, mémoire par composant, notifications adaptatives.</span>
+        <div class="links"><span class="pill pill-accent" data-i18n="soon">En relecture</span><a class="btn" href="https://github.com/KonquerorK/confluo-releases/blob/main/releases/v3.2.0.fr.md" data-i18n="notesLink">Notes</a></div>
+      </div>
+      <div class="rel">
+        <strong>v3.2.0-test.12</strong>
+        <span data-i18n="r320t">Préversion de test : validation réelle du canal Test (manifeste, installation, signature).</span>
+        <div class="links"><a class="btn" href="https://github.com/KonquerorK/confluo-releases/releases/tag/v3.2.0-test.12">Notes</a></div>
       </div>
       <div class="rel">
         <strong>v3.1.0</strong>
@@ -183,6 +193,7 @@
     <div class="grid">
       <div class="card"><h3>🇫🇷 Français</h3><p style="margin-bottom:10px" data-i18n="docFr">Guide utilisateur complet.</p><a class="btn" href="https://github.com/KonquerorK/confluo-releases/blob/main/docs/fr/index.md" data-i18n="openDocs">Ouvrir la documentation</a></div>
       <div class="card"><h3>🇬🇧 English</h3><p style="margin-bottom:10px" data-i18n="docEn">Complete user guide.</p><a class="btn" href="https://github.com/KonquerorK/confluo-releases/blob/main/docs/en/index.md">Open documentation</a></div>
+      <div class="card"><h3 data-i18n="docUpdatesT">Mises à jour</h3><p style="margin-bottom:10px" data-i18n="docUpdatesD">Canaux stable/test, format des manifestes, signature et comportement en cas d'échec.</p><a class="btn" id="updates-doc" href="https://github.com/KonquerorK/confluo-releases/blob/main/docs/fr/mises-a-jour.md" data-i18n="openUpdates">Lire la page Mises à jour</a></div>
       <div class="card"><h3 data-i18n="docChangelogT">Changelog</h3><p style="margin-bottom:10px" data-i18n="docChangelogD">Historique complet des versions.</p><a class="btn" href="https://github.com/KonquerorK/confluo-releases/blob/main/CHANGELOG.md">CHANGELOG.md</a></div>
     </div>
   </section>
@@ -204,62 +215,78 @@
   const I = {
     fr: {
       navFeatures:"Fonctionnalités", navScreens:"Aperçus", navVersions:"Versions", navDocs:"Documentation",
-      badge:"Dernière version publiée : 3.1.0 · Windows 10/11 x64",
+      badge:"Version stable 3.1.0 · test 3.2.0-test.12 · Windows 10/11 x64",
       title:"Votre IA, <em>cloud et locale</em>, dans un seul client desktop.",
       lede:"Confluo réunit chat multi-modèles, mode Code avec agent outillé, serveur local compatible OpenAI, moteur local llama.cpp (GGUF) et MCP — avec clés protégées par le trousseau Windows et aucun compte requis.",
       download:"⬇ Télécharger pour Windows", sourceRepo:"Dépôt des releases", docsLink:"Documentation",
       meta:"Installateur NSIS par utilisateur · empreintes SHA-256 · mises à jour signées · logiciel propriétaire",
+      smartscreen:"Windows SmartScreen peut afficher un avertissement tant que l'installateur n'est pas signé avec un certificat de code Windows : cliquez sur « Informations complémentaires » puis « Exécuter quand même » après avoir vérifié la source officielle.",
       featuresTitle:"Tout le nécessaire, sans jongler entre dix outils",
       featuresSub:"Un seul client pour discuter, coder, héberger vos modèles locaux et exposer une API compatible OpenAI sur votre machine.",
       f1t:"Chat multi-modèles", f1d:"Cloud (OpenAI, Anthropic, free-pi, OpenRouter, Groq…) et local (Ollama, LM Studio, llama.cpp) avec pièces jointes, Markdown/LaTeX/Mermaid et arbre de conversations.",
       f2t:"Mode Code", f2d:"Agent fichiers et commandes confiné au dossier de travail : diffs, points de contrôle, 5 modes de permission, terminal interactif et agents externes ACP/CLI.",
-      f3t:"Modèles locaux", f3d:"Moteur llama.cpp intégré, GGUF Hugging Face et ModelScope avec pause/reprise, Ollama et LM Studio — rien n'est supprimé sans votre action.",
+      f3t:"Modèles locaux", f3d:"Moteur llama.cpp intégré, plusieurs modèles chargés simultanément (LRU ou gardés en mémoire), contexte adapté à la mémoire, modèles de chat détectés ou choisis, GGUF Hugging Face/ModelScope, Ollama et LM Studio.",
       f4t:"Serveur local & MCP", f4d:"API compatible OpenAI sur 127.0.0.1:11500, client MCP avec catalogue de serveurs et serveur MCP stdio <code>confluo mcp</code>.",
       f5t:"Dictée & voix", f5d:"Dictée locale Whisper hors ligne (WASM embarqués) et lecture des réponses par TTS Windows SAPI.",
       f6t:"Apparence", f6d:"26 thèmes, 32 accents + couleur personnalisée, créateur de palettes, thème automatique, polices personnalisées et animations.",
+      f7t:"Mises à jour automatiques", f7d:"Canaux stable et test, manifestes par canal sur GitHub Pages, téléchargement en arrière-plan avec progression, signature Minisign et empreinte SHA-256 vérifiées, installation au redémarrage.",
+      f8t:"Journaux & diagnostic", f8d:"Journaux rotatifs dans le dossier de données, secrets et chemins personnels masqués, niveau de détail réglable, export d'un rapport de diagnostic sans secret.",
+      f9t:"Mémoire maîtrisée", f9d:"Mesure par composant (application, WebView2, moteur local par modèle, MCP), chargement paresseux, fenêtrage des longues conversations, Whisper libéré après inactivité, MCP à la demande.",
       screensTitle:"Aperçus", screensSub:"Interface sombre et claire, mode Code, import de sessions free-pi/Rovo Dev, modèles et fournisseurs.",
       capAppearance:"Apparence — thèmes, palettes, accents", capCode:"Mode Code — diff, tâches et points de contrôle",
       capImport:"Import d'une session free-pi en mode Code (aperçu)", capModels:"Modèles — moteur local, hubs, Ollama, LM Studio",
       capMcp:"MCP — serveurs, catalogue et outils", capVoice:"Voix — dictée locale et lecture des réponses",
+      capLocal:"Modèles locaux — modèle de chat, échantillonnage et contexte réel",
       versionsTitle:"Historique des versions", versionsSub:"Chaque version est publiée avec ses notes complètes en français et en anglais et son empreinte SHA-256.",
-      r320:"Import de sessions en mode Code, arrêt de génération fiable, suppression sécurisée, correctif « database is locked ».",
+      r320:"Import de sessions, arrêt fiable, multi-modèles locaux, contexte adapté, mises à jour automatiques stable/test, journaux rotatifs, mémoire par composant, notifications adaptatives.",
+      r320t:"Préversion de test : validation réelle du canal Test (manifeste, installation, signature).",
+      notesLink:"Notes",
       r310:"Limite d'étapes configurable, dictée hors ligne, téléchargements natifs, CLI bilingue, thème automatique.",
       r302:"Réglages et apparence refondus, zone de saisie ref-2, mode Code enrichi, fenêtre noire corrigée.",
-      soon:"Bientôt",
+      soon:"En relecture",
       r200:"Hubs de modèles, MCP, mode Code complet (diffs, points de contrôle, terminal), agents ACP/CLI.",
       docsTitle:"Documentation", docsSub:"Guides complets en français et en anglais : installation, premiers pas, fournisseurs, modèles locaux, mode Code, MCP, dictée, thèmes, dépannage, FAQ.",
       docFr:"Guide utilisateur complet.", openDocs:"Ouvrir la documentation", docEn:"Complete user guide.",
       docChangelogT:"Changelog", docChangelogD:"Historique complet des versions.",
+      docUpdatesT:"Mises à jour", docUpdatesD:"Canaux stable/test, format des manifestes, signature et comportement en cas d'échec.", openUpdates:"Lire la page Mises à jour",
       footerCopy:"© 2026 The Konqueror — Confluo · logiciel propriétaire", footerReleases:"Releases", footerSecurity:"Sécurité", footerLicense:"Licence", footerIssues:"Signaler un problème"
     },
     en: {
       navFeatures:"Features", navScreens:"Screenshots", navVersions:"Versions", navDocs:"Documentation",
-      badge:"Latest published version: 3.1.0 · Windows 10/11 x64",
+      badge:"Stable version 3.1.0 · test 3.2.0-test.12 · Windows 10/11 x64",
       title:"Your AI, <em>cloud and local</em>, in a single desktop client.",
       lede:"Confluo brings together multi-model chat, Code mode with a tool-enabled agent, a local OpenAI-compatible server, a built-in llama.cpp engine (GGUF) and MCP — with keys protected by the Windows keyring and no account required.",
       download:"⬇ Download for Windows", sourceRepo:"Releases repository", docsLink:"Documentation",
       meta:"Per-user NSIS installer · SHA-256 digests · signed updates · proprietary software",
+      smartscreen:"Windows SmartScreen may show a warning while the installer is not signed with a Windows code-signing certificate: click \"More info\" then \"Run anyway\" after checking the official source.",
       featuresTitle:"Everything you need, without juggling ten tools",
       featuresSub:"One client to chat, code, host your local models and expose an OpenAI-compatible API on your machine.",
       f1t:"Multi-model chat", f1d:"Cloud (OpenAI, Anthropic, free-pi, OpenRouter, Groq…) and local (Ollama, LM Studio, llama.cpp) with attachments, Markdown/LaTeX/Mermaid and conversation tree.",
       f2t:"Code mode", f2d:"File and command agent confined to the working folder: diffs, checkpoints, 5 permission modes, interactive terminal and ACP/CLI external agents.",
-      f3t:"Local models", f3d:"Built-in llama.cpp engine, Hugging Face and ModelScope GGUF with pause/resume, Ollama and LM Studio — nothing is deleted without your action.",
+      f3t:"Local models", f3d:"Built-in llama.cpp engine, several models loaded simultaneously (LRU or kept in memory), memory-aware context, detected or chosen chat templates, Hugging Face/ModelScope GGUF, Ollama and LM Studio.",
       f4t:"Local server & MCP", f4d:"OpenAI-compatible API on 127.0.0.1:11500, MCP client with server catalog and stdio MCP server <code>confluo mcp</code>.",
       f5t:"Dictation & voice", f5d:"Offline local Whisper dictation (bundled WASM) and reply reading through Windows SAPI TTS.",
       f6t:"Appearance", f6d:"26 themes, 32 accents + custom color, palette creator, automatic theme, custom fonts and animations.",
+      f7t:"Automatic updates", f7d:"Stable and test channels, per-channel manifests on GitHub Pages, background download with progress, verified Minisign signature and SHA-256 digest, install on restart.",
+      f8t:"Logs & diagnostics", f8d:"Rotating logs in the data folder, secrets and personal paths redacted, adjustable verbosity, secret-free diagnostic report export.",
+      f9t:"Controlled memory", f9d:"Per-component measurement (app, WebView2, local engine per model, MCP), lazy loading, long conversation windowing, Whisper released after idle, MCP on demand.",
       screensTitle:"Screenshots", screensSub:"Dark and light UI, Code mode, free-pi/Rovo Dev session import, models and providers.",
       capAppearance:"Appearance — themes, palettes, accents", capCode:"Code mode — diff, tasks and checkpoints",
       capImport:"Importing a free-pi session into Code mode (preview)", capModels:"Models — local engine, hubs, Ollama, LM Studio",
       capMcp:"MCP — servers, catalog and tools", capVoice:"Voice — local dictation and reply reading",
+      capLocal:"Local models — chat template, sampling and real context",
       versionsTitle:"Version history", versionsSub:"Every version ships with complete French and English notes and its SHA-256 digest.",
-      r320:"Session import into Code mode, reliable stop, safe deletion, \"database is locked\" fix.",
+      r320:"Session import, reliable stop, local multi-models, adapted context, automatic stable/test updates, rotating logs, per-component memory, adaptive notifications.",
+      r320t:"Test pre-release: real end-to-end validation of the Test channel (manifest, install, signature).",
+      notesLink:"Notes",
       r310:"Configurable step limit, offline dictation, native downloads, bilingual CLI, automatic theme.",
       r302:"Redesigned settings and appearance, composer ref-2, enriched Code mode, black window fixed.",
-      soon:"Coming soon",
+      soon:"In review",
       r200:"Model hubs, MCP, full Code mode (diffs, checkpoints, terminal), ACP/CLI agents.",
       docsTitle:"Documentation", docsSub:"Complete French and English guides: installation, getting started, providers, local models, code mode, MCP, dictation, themes, troubleshooting, FAQ.",
       docFr:"Complete user guide.", openDocs:"Open documentation", docEn:"Complete user guide.",
       docChangelogT:"Changelog", docChangelogD:"Full version history.",
+      docUpdatesT:"Updates", docUpdatesD:"Stable/test channels, manifest format, signature and failure behaviour.", openUpdates:"Read the Updates page",
       footerCopy:"© 2026 The Konqueror — Confluo · proprietary software", footerReleases:"Releases", footerSecurity:"Security", footerLicense:"License", footerIssues:"Report an issue"
     }
   };
@@ -272,6 +299,8 @@
     document.getElementById("lang-en").setAttribute("aria-pressed", String(lang==="en"));
     const docs = document.querySelector('[data-i18n="docsLink"]');
     if(docs) docs.href = "https://github.com/KonquerorK/confluo-releases/blob/main/docs/" + lang + "/index.md";
+    const upd = document.getElementById("updates-doc");
+    if(upd) upd.href = "https://github.com/KonquerorK/confluo-releases/blob/main/docs/" + lang + (lang==="fr" ? "/mises-a-jour.md" : "/updates.md");
     try{ localStorage.setItem("confluo.lang", lang); }catch(e){}
   }
   function applyTheme(theme){
