@@ -1,0 +1,11 @@
+{
+  "version": "3.2.0-test.14",
+  "notes": "## Version de test 3.2.0-test.14\n- Signature volontairement invalide (validation Lot B).\n\n---\n\n## Test build 3.2.0-test.14\n- Deliberately invalid signature (Lot B validation).",
+  "pub_date": "2026-12-23T14:18:42.198Z",
+  "platforms": {
+    "windows-x86_64": {
+      "signature": "signature-invalide-volontaire-pour-test",
+      "url": "https://github.com/KonquerorK/confluo-releases/releases/download/v3.2.0-test.12/Confluo_3.2.0-test.12_x64-setup.exe"
+    }
+  }
+}
