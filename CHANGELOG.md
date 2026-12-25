@@ -2,6 +2,13 @@
 
 Toutes les évolutions notables de Confluo. Format [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [3.2.2-test.29] — 2026-12-25
+
+### Modifié
+- **Lot K — dictée** : catalogue de modèles Whisper locaux (Tiny, Base, Small, Medium, Large v3, Large v3 Turbo, Distil-Whisper) avec taille, langues et vitesse ; sélection persistante ; diagnostic et raisons de compatibilité traduits (codes stables backend → i18n, détection PyTorch avec explication et renvoi vers ONNX/GGML) ; test de parité des codes de dictée.
+- **Lot O — langue** : les messages de compatibilité de dictée passent par des clés i18n (fr/en), test dédié.
+- **Lot N** : vérification du collage d'images existant, cartes de pièces jointes.
+
 ## [3.2.2-test.28] — 2026-12-25
 
 ### Modifié
