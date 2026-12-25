@@ -2,6 +2,15 @@
 
 Toutes les évolutions notables de Confluo. Format [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [3.2.2-test.28] — 2026-12-25
+
+### Modifié
+- **Lot J — réponse finale du mode Code** : la réponse finale de l'agent est rendue hors du bloc d'étapes repliable (toujours visible, sans retrait), « Fichiers touchés » après la réponse ; même règle en Chat. Les textes intermédiaires restent dans les étapes.
+- **Lot M — Apparence** : un seul contrôle de mode (Clair, Sombre, Système, Planifié) ; Planifié affiche les heures (HH:mm) et une frise de la plage sombre ; grille libellé/contrôle commune ; thème réellement appliqué toujours affiché.
+- **Lot L — Import local** : préréglages d'échantillonnage (Précis, Équilibré, Créatif), réinitialisation, valeurs rapides de contexte (4k/8k/16k/32k), réglages avancés repliables.
+- **Lot N — pièces jointes** : cartes dans la zone de saisie (vignette image, badge de type, taille, nom tronqué), rangée à défilement horizontal.
+- **Lot K — dictée** : les WASM ONNX Runtime sont désormais configurés aussi pour un modèle local importé (corrige « les fichiers WASM locaux n'ont pas pu être chargés ») ; vérification de présence des WASM au build (`postbuild`) ; auto-diagnostic dans Voix ; modèle de transcription en liste avec saisie libre ; Textes i18n.
+
 ## [3.2.2] — 2026-12-25
 
 Version stable qui rassemble les évolutions des préversions `3.2.0-test.1` à `3.2.0-test.27`.
