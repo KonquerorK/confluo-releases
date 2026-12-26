@@ -2,6 +2,17 @@
 
 Toutes les évolutions notables de Confluo. Format [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [3.2.2-test.30] — 2026-12-26
+
+### Modifié
+- **Lot L — Import local** : une seule sauvegarde par carte (contexte, cycle de vie, modèle de conversation et échantillonnage), sections repliables « Mémoire et performances », « Comportement » et « Réglages avancés », aides « ? » sur chaque terme, indicateur de modifications non enregistrées et de rechargement nécessaire, filtre et tri de la liste, cartes en deux colonnes sur écran large.
+- **Lot K — dictée** : Moonshine Tiny et Base (ONNX, moteur WASM local) ajoutés au catalogue ; familles prises en charge clairement indiquées ; note d'analyse `docs/decisions/dictation-engine.md` sur Phonon-2.5 (éditeur, licences, moteur requis) et l'alternative sidecar natif (sherpa-onnx, whisper.cpp, phonon-rs).
+- **Lot O — langue** : messages de dictée et textes codés en dur (LM Studio, palette, raccourcis) passés par l'i18n ; test qui échoue si une chaîne visible reste en français hors traduction.
+- **Lot N — pièces jointes** : animation de retrait des cartes, bouton de retrait toujours visible au tactile, tests visuels des cartes (image, fichier, retrait).
+
+### Vérifié
+- `tsc --noEmit` et `eslint` sans erreur ; tests ciblés `LocalModels` (5), `i18n` (4), `FileCard` (3), `whisper-catalog` (3), `VoiceTab` (3), `Composer` (3) OK.
+
 ## [3.2.2-test.29] — 2026-12-25
 
 ### Modifié
