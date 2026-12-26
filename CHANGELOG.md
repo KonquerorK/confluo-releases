@@ -2,6 +2,15 @@
 
 Toutes les évolutions notables de Confluo. Format [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [3.2.2-test.31] — 2026-12-26
+
+### Ajouté
+- **Lot K — import PyTorch** : après le refus d'un dossier PyTorch, l'interface propose la version ONNX équivalente du catalogue (Whisper, Distil-Whisper ou Moonshine) et permet de la sélectionner en un clic.
+- **Lot O — catalogues** : noms et descriptions du catalogue MCP et des modèles d'agents traduits en français et en anglais.
+
+### Vérifié
+- `tsc --noEmit` et `eslint` OK ; tests `i18n`, `whisper-catalog`, `VoiceTab`, `McpTab`, `AgentProviders` OK.
+
 ## [3.2.2-test.30] — 2026-12-26
 
 ### Modifié
