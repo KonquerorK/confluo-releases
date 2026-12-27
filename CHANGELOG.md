@@ -2,6 +2,15 @@
 
 Toutes les évolutions notables de Confluo. Format [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [3.2.2-test.32] — 2026-12-27
+
+### Ajouté
+- **Modèles locaux — offload hybride GPU/CPU** : sélection automatique de la variante llama.cpp (CUDA pour NVIDIA compute capability ≥ 5.0, Vulkan sinon, CPU en dernier recours), répartition automatique des couches entre VRAM et CPU (`-ngl`), threads CPU sur les cœurs physiques (`-t`) et repli automatique sur CPU si le moteur GPU ne démarre pas.
+- **Réglages modèle** : couches GPU et threads CPU surchargeables par modèle (persistés), affichage du GPU détecté, de la répartition prévue et du backend réellement chargé.
+
+### Vérifié
+- `cargo test` ciblé (plan GPU/CPU, parsing matériel, VRAM d'adaptateur) OK ; `tsc --noEmit`, `eslint`, tests `LocalModels` (6) et `i18n` (7) OK.
+
 ## [3.2.2-test.31] — 2026-12-26
 
 ### Ajouté
