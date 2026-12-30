@@ -2,6 +2,125 @@
 
 Toutes les évolutions notables de Confluo. Format [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [3.2.3-test] — 2026-12-30
+
+### Ajouté
+- **Recherche web dans le Chat (lot V)** : bouton globe pour tous les modèles avec pastille active et réglage mémorisé par conversation ; modèles avec outils (`web_search`, `fetch_url`, 4 appels max, Stop interruptif) ; modèles sans outils et locaux (recherche automatique, résultats numérotés injectés avec consigne de citation) ; étapes dans la Trace, cartes Sources et citations en ligne `[n]`.
+- **Réglages → Recherche web** : Brave Search API, Tavily, Serper, SearXNG auto-hébergé (API officielles, fin du scraping HTML), clé API au trousseau, test, nombre de résultats, domaines autorisés/bloqués, avis de confidentialité.
+- **Notifications (lot U)** : toast de mise à jour court (10 s, notes complètes en dialogue, une fois par version et par session, au plus une fois par jour, « Ignorer cette version » persistant, point sur le bouton Réglages, pastille dans À propos), catalogue de 19 événements en langage simple avec regroupement et limite de fréquence, page Réglages → Notifications (mode par catégorie, Ne pas déranger, durées 1–60 s).
+- **Réglages repensés (lot T)** : navigation groupée, recherche de réglage, en-tête fixe, plein écran sous 720 px, pages Général, Apparence, Raccourcis, Notifications, Providers, Modèles, Recherche web, MCP, Intégrations, Serveur local, Voix, Données, Diagnostics, Confidentialité, À propos.
+- **Sauvegarde des données (lot S)**, **moteur CPU embarqué** (llama.cpp b13418), **multi-GPU** et **désinstallation avec choix des données**.
+
+### Corrigé
+- Durées de notifications conformes (information 6 s, succès 4 s, alerte 8 s, erreur 10 s), seules les approbations d'outils restent persistantes.
+- « Ignorer cette version » est réellement respecté.
+- Les adresses locales et privées sont refusées à la lecture de page web.
+
+### Problèmes connus
+- Dictée locale WASM : l'erreur de chargement des fichiers WASM peut encore survenir (lot W à venir).
+- Recherche web native du fournisseur non proposée.
+
+## [3.2.2-test.43] — 2026-12-30
+
+### Ajouté
+- **Lot V — recherche web** : crate partagée `confluo-web`, outils et injection automatique dans le Chat, page Réglages → Recherche web, réglage par conversation avec mémoire.
+
+## [3.2.2-test.42] — 2026-12-30
+
+### Ajouté
+- **Lot U — notifications** : catalogue d'événements, préférences par catégorie (Rust + TS), Ne pas déranger, durées réglables, page Réglages → Notifications.
+
+### Corrigé
+- Toast de mise à jour court (une ligne, 10 s), notes en boîte de dialogue, une fois par version et par session, au plus une fois par jour, version ignorée persistée.
+
+## [3.2.2-test.41] — 2026-12-29
+
+### Ajouté
+- **Refonte des Réglages (lot T)** : navigation regroupée en catégories (Application, Intelligence artificielle, Voix, Système) avec indicateur animé de la page active, champ « Rechercher un réglage » (Command, Ctrl+F), en-tête de page fixe et passage en plein écran sous 720 px. Transitions et apparition échelonnée des sections, squelettes avec effet shimmer, respect de « Réduire les animations ».
+- **Général** : sections « Langue », « Saisie », « Agent du mode Code » et « Modèle par défaut ».
+- **Providers** : une carte par fournisseur (initiale, badge Cloud/Local, URL tronquée avec infobulle, état de la clé, test avec latence et nombre de modèles), menu « … » (Modifier, définir par défaut, supprimer), assistant « Ajouter » avec catalogue de préréglages recherchable et formulaire personnalisé. Le test de connexion expire après 15 s (plus de spinner sans fin).
+- **Modèles** : barre d'outils collante (onglets Hubs, Ollama, LM Studio, Import local avec compteurs), bouton unique « Ajouter un modèle » (fichier, dossier ou chemin collé), carte repliable « Mémoire » (modèles chargés simultanément, politique de déchargement) et jauge de RAM.
+- **MCP** : cartes de serveurs (état, transport, commande tronquée, test, suppression), dépliant des outils avec recherche, activation outil par outil et poids estimé dans le contexte.
+- **Voix** : trois cartes Lecture, Dictée et Moteur, avec libellés non tronqués et infobulles.
+- **Diagnostics** : onglets Fournisseurs, Journaux et Système ; niveau « Information » par défaut, « Débogage » temporaire avec retour automatique ; « Sauvegarde des données » déplacée vers la page Données.
+- **Raccourcis** : touches affichées avec le composant Kbd.
+
+### Corrigé
+- Le compteur des onglets de Modèles n'est plus inclus dans le nom accessible (les lecteurs d'écran annoncent « Import local » et non « Import local0 »).
+- Test Apparence : attente du chargement des Réglages allongée pour éviter un échec intermittent sous charge.
+- Réglages sous 720 px : la fenêtre occupe réellement tout l'écran (la propriété `translate` héritée de Tailwind v4 est réinitialisée en plus de `transform`).
+
+## [3.2.2-test.40] — 2026-12-28
+
+### Ajouté
+- **Audit d'accessibilité** (`app/scripts/a11y-audit.mjs`) : vérifie sur 13 vues (chat clair/sombre, mode Code, 10 onglets Réglages) la langue du document, la présence d'un titre h1 et de repères main/navigation, les noms accessibles des contrôles, le texte alternatif des images, les identifiants dupliqués, les références ARIA cassées, les `tabindex` positifs et les dialogues sans libellé. Résultat : 13/13 vues sans problème, 0 problème.
+
+### Corrigé
+- Champs de copie (URL du serveur et jeton) dans Réglages → Serveur : `aria-label` ajouté (précédemment sans nom accessible).
+
+## [3.2.2-test.39] — 2026-12-28
+
+### Ajouté
+- **Manifeste de mise à jour par plateforme** : `make-release-manifest.mjs` détecte chaque artefact signé de `dist-release/` et génère les entrées `platforms` Tauri v2 pour Windows, macOS et Linux (x86_64/aarch64, priorité aux archives d'updater). La CI valide toutes les plateformes présentes et exige `windows-x86_64`.
+- L'application choisit la clé de plateforme correspondant à son système et à son architecture (`platform_key` dans `update.rs`) au lieu de `windows-x86_64` codé en dur.
+- Documentation FR/EN des mises à jour actualisée.
+
+## [3.2.2-test.38] — 2026-12-28
+
+### Ajouté
+- **Désinstallation avec choix des données** : hook NSIS (`app/src-tauri/windows/hooks.nsh`) qui demande, au moment de désinstaller, s'il faut aussi supprimer `%LOCALAPPDATA%\Confluo\data` (conversations, réglages, modèles locaux). « Non » (défaut) conserve les données pour une réinstallation.
+
+## [3.2.2-test.37] — 2026-12-27
+
+### Ajouté
+- **Multi-GPU** : détection de tous les GPU (nvidia-smi pour les NVIDIA avec VRAM totale/libre par carte, liste Windows en repli). En mode automatique, les couches sont réparties entre les GPU au prorata de la VRAM libre (`llama-server -sm layer --tensor-split …`).
+- **Choix du GPU** : nouveau sélecteur « GPU utilisé » dans Réglages → Modèle local (visible dès 2 GPU détectés) — automatique sur tous les GPU ou une carte précise (`--main-gpu`, sans découpage). Réglage persisté par modèle (`gpuIndex`).
+
+### Modifié
+- Le plan GPU/CPU (`planGpuLayers`) cumule la VRAM libre de toutes les cartes en mode automatique et tient compte du GPU imposé sinon ; le plan expose `gpuCount`, `splitMode`, `tensorSplit` et la liste `gpus`.
+- Le moteur redémarre automatiquement si le choix de GPU ou le mode de découpage change.
+
+### Vérifié
+- `cargo test -p confluo-desktop --lib local::tests` : 18 verts (dont `nvidia_gpu_list_parses_all_cards`, `multi_gpu_plan_splits_and_honours_selected_index`).
+- `tsc --noEmit` OK ; tests `LocalModels` + `i18n` : 8 verts.
+
+## [3.2.2-test.36] — 2026-12-27
+
+### Modifié
+- **Dossier de données** : `%LOCALAPPDATA%\Confluo\data` (dev : `%LOCALAPPDATA%\Confluo Dev\data`) au lieu de `%LOCALAPPDATA%\Lavaley\…`. Les données de l'ancien emplacement sont déplacées automatiquement au premier démarrage (copie si le dossier est verrouillé).
+- **Dictée** : `onnxruntime-web` aligné sur la version embarquée par transformers.js (`1.31.0-dev.20260914-8d85527a0`) pour corriger l'échec WASM « no available backend ».
+- **Téléchargement du modèle de dictée** : bouton « Mettre en pause » / « Reprendre » dans Réglages → Voix (les fichiers déjà en cache sont conservés à la reprise).
+
+## [3.2.2-test.35] — 2026-12-27
+
+### Ajouté
+- **Lot S — sauvegarde des données** : export et import d'une archive ZIP (conversations, réglages, fournisseurs, alias, configuration agents/MCP/modèles locaux) depuis Réglages → Diagnostics ; la base courante est copiée dans `confluo.db.bak` avant tout import. Secrets, modèles et journaux exclus.
+
+### Modifié
+- **Réglages** : largeur du dialogue ramenée de ~1 180 px à 960 px (max 90 % de l'écran).
+- **Diagnostics** : l'aperçu curl utilise le libellé français de clé masquée (`<clé …>`).
+
+### Vérifié
+- `cargo check`, test Rust `backup_vacuum_and_replace_round_trip` OK ; `tsc --noEmit`, `eslint` ciblé OK ; tests `DiagnosticsTab` (7) et `i18n` (4) OK.
+
+## [3.2.2-test.34] — 2026-12-27
+
+### Ajouté
+- **Lot 7 — moteur CPU embarqué** : `llama-server.exe` (llama.cpp b13418, Windows x64) et ses bibliothèques sont livrés dans l'installeur (`resources/engine/llama`). Le moteur CPU est utilisé directement, sans téléchargement ; les variantes CUDA/Vulkan restent téléchargées à la demande.
+
+### Vérifié
+- `cargo check` OK, test Rust `bundled_cpu_engine_is_preferred_over_download` OK ; binaire embarqué lancé avec succès (`llama-server --version` → build 13418).
+
+## [3.2.2-test.33] — 2026-12-27
+
+### Modifié
+- **Lot P — zone de saisie** : disposition fixe sur deux rangées (texte pleine largeur, puis barre d'actions en dessous), barre de dictée et boutons d'envoi regroupés.
+- **Lot Q — Réglages → Modèles locaux** : variante A avec fiche de détail par modèle (alias d'affichage, instructions système par défaut, ouverture du dossier, suppression du fichier copié dans les données Confluo), liste allégée.
+- **Lot R — dialogue Réglages** : largeur portée à ~1 180 px (max 92 % de l'écran).
+
+### Vérifié
+- `tsc --noEmit`, `eslint` ciblé et `cargo check` OK ; tests `Composer` (5), `LocalModels` (4), `i18n` (4) OK.
+
 ## [3.2.2-test.32] — 2026-12-27
 
 ### Ajouté
