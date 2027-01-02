@@ -2,6 +2,17 @@
 
 Toutes les évolutions notables de Confluo. Format [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [3.2.3-test.50] — 2026-12-31
+
+### Ajouté
+- **Retouches graphiques T1 à T5** : menu des réglages à groupes distincts, grille unique libellé/contrôle, listes de choix uniformes (255 × 34 px), données techniques brutes repliées sous « Détails techniques » avec Copier (T1) ; Providers en cartes compactes de même hauteur et fenêtre Gérer/Ajouter à onglets Connexion/Modèles/Avancé avec modifications non enregistrées (T2) ; Intégrations en cartes sobres à état unique et fenêtre Configurer à étapes numérotées, blocs repliés et Journal (T3) ; accueil refait avec logo animé en particules, service en ligne, modèle local (import .gguf / recommandé), Ollama et LM Studio seulement si détectés, accueil avec modèle et suggestions cliquables, écrans vides soignés (T4) ; passe d'ensemble clair/sombre et planche avant/après (T5).
+- **Dictée** : modèle Whisper Base récupéré au build avec vérification SHA-256 (`app/scripts/fetch-dictation-model.mjs`) et retiré du suivi Git ordinaire.
+
+### Corrigé
+- **Logo en particules** : plus d'exception au premier rendu (`shapes[-1]` si le premier horodatage `requestAnimationFrame` précède le démarrage) ; animation en pause quand « Réduire les animations » est actif.
+- **Mise à jour silencieuse** : la désinstallation silencieuse utilisée par une mise à jour (`/S`) ne bloque plus sur la boîte de dialogue des données.
+- **Noms de thèmes** : plus de troncature dans la grille Apparence.
+
 ## [3.2.3-test] — 2026-12-30
 
 ### Ajouté
@@ -9,15 +20,16 @@ Toutes les évolutions notables de Confluo. Format [Keep a Changelog](https://ke
 - **Réglages → Recherche web** : Brave Search API, Tavily, Serper, SearXNG auto-hébergé (API officielles, fin du scraping HTML), clé API au trousseau, test, nombre de résultats, domaines autorisés/bloqués, avis de confidentialité.
 - **Notifications (lot U)** : toast de mise à jour court (10 s, notes complètes en dialogue, une fois par version et par session, au plus une fois par jour, « Ignorer cette version » persistant, point sur le bouton Réglages, pastille dans À propos), catalogue de 19 événements en langage simple avec regroupement et limite de fréquence, page Réglages → Notifications (mode par catégorie, Ne pas déranger, durées 1–60 s).
 - **Réglages repensés (lot T)** : navigation groupée, recherche de réglage, en-tête fixe, plein écran sous 720 px, pages Général, Apparence, Raccourcis, Notifications, Providers, Modèles, Recherche web, MCP, Intégrations, Serveur local, Voix, Données, Diagnostics, Confidentialité, À propos.
+- **Dictée hors ligne dès l'installation** : le modèle Whisper Base (ONNX quantifié, ~77 Mo) est embarqué dans l'installeur et activé automatiquement au premier lancement si aucun modèle local n'est configuré (`dictation_bundled_model`, lecture directe depuis les ressources) ; Réglages → Voix l'indique « Inclus dans l'application ».
 - **Sauvegarde des données (lot S)**, **moteur CPU embarqué** (llama.cpp b13418), **multi-GPU** et **désinstallation avec choix des données**.
 
 ### Corrigé
+- **Dictée locale WASM (lot W)** : la cause de « les fichiers WASM locaux n'ont pas pu être chargés » est identifiée — transformers.js 4.3.2 relisait le paquet `ort-wasm-simd-threaded.asyncify.mjs` puis l'importait depuis une URL `blob:`, refusée par la CSP (`script-src 'self' 'wasm-unsafe-eval'`). Le cache WASM de transformers.js est désactivé (`env.useWasmCache = false`) : ONNX Runtime importe directement le mjs servi par l'application dans `ort/`. Vérifié dans le binaire release : dictée complète micro → transcription → texte inséré dans la zone de saisie, sans erreur CSP.
 - Durées de notifications conformes (information 6 s, succès 4 s, alerte 8 s, erreur 10 s), seules les approbations d'outils restent persistantes.
 - « Ignorer cette version » est réellement respecté.
 - Les adresses locales et privées sont refusées à la lecture de page web.
 
 ### Problèmes connus
-- Dictée locale WASM : l'erreur de chargement des fichiers WASM peut encore survenir (lot W à venir).
 - Recherche web native du fournisseur non proposée.
 
 ## [3.2.2-test.43] — 2026-12-30
