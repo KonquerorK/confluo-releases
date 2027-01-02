@@ -2,6 +2,11 @@
 
 Toutes les évolutions notables de Confluo. Format [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [3.2.3-test.51] — 2027-01-02
+
+### Ajouté
+- **Accueil — modèle recommandé** : le bouton « Télécharger un modèle recommandé » ouvre une fenêtre sur l'accueil (`RecommendedModelDialog`) au lieu d'emmener dans les Réglages ; choix automatique selon la RAM (Qwen 2.5 1,5 B sous 12 Go, 3 B sous 24 Go, 7 B au-delà) en Q4_K_M, taille et quantization affichées, téléchargement Hugging Face avec barre de progression puis installation dans le moteur intégré, bouton de repli « Ouvrir Réglages → Modèles », message clair et « Réessayer » en cas d'échec.
+
 ## [3.2.3-test.50] — 2026-12-31
 
 ### Ajouté
